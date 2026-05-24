@@ -1,0 +1,71 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    char nom[50];
+    int age;
+
+    printf("=== SYSTEME DE DESAMORCAGE ===\n");
+
+    printf("Entrez votre nom : ");
+    scanf("%s", nom);
+
+    printf("Entrez votre age : ");
+    scanf("%d", &age);
+
+    if(age < 18){
+        printf("Mode Entrainement\n");
+    } else {
+        printf("Acces Expert\n");
+    }
+
+    srand(time(NULL)); // nombre aléatoire différent à chaque lancement
+    int frequence = rand() % 100 + 1;
+
+    int essais = 5;
+    int choix;
+    int trouve = 0;
+
+    printf("\n=== PHASE 2 : CALIBRAGE ===\n");
+
+    while(essais > 0){
+        printf("Entrez la frequence (1-100) : ");
+        scanf("%d", &choix);
+
+        if(choix == frequence){
+            printf("Frequence correcte !\n");
+            trouve = 1;
+            break;
+        }
+        else if(choix > frequence){
+            printf("Trop haut !\n");
+        }
+        else{
+            printf("Trop bas !\n");
+        }
+
+        essais--;
+        printf("Essais restants : %d\n", essais);
+    }
+
+    if(trouve == 0){
+        printf("MISSION ECHOUEE : Bombe non desamorce.\n");
+        return 0;
+    }
+
+    printf("\n=== PHASE 3 : SYNCHRONISATION ===\n");
+
+    for(int a = 1; a <= 3; a++){
+        for(int b = 1; b <= 3; b++){
+            printf("A%d - B%d... OK\n", a, b);
+        }
+    }
+
+
+    printf("\n=== MISSION REUSSIE ===\n");
+    printf("Bravo %s, bombe desamorce avec succes !\n", nom);
+
+    return 0;
+}
